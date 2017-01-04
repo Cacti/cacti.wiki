@@ -1,4 +1,4 @@
-# Welcome to the Cacti wiki!
+# Cacti 1.0.0 Documentation
 
 ## Cacti Team
 
