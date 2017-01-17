@@ -57,7 +57,7 @@ The list of required Cacti modules has increased from prior releases due to the 
 
 ## MySQL Configuration
 
-In Cacti 1.0, we provides several recommended settings for the Cacti database.  In addition, we are mandating the use of the InnoDB storage engine moving forward with Cacti.  If you follow the recommendations provided in the Cacti installer and make those changes before completing your install, you will have greater success with Cacti.
+In Cacti 1.0, we provides several recommended settings for the Cacti database.  In addition, we are mandating the use of the InnoDB storage engine moving forward with Cacti.  If you follow the recommendations provided in the Cacti installer and make those changes before completing your install, you will have greater success with Cacti.  For settings like 'innodb_file_per_table', if you do not have this enabled, you must drop and re-create your base Cacti table after restarting the MySQL server with this setting made before completing the install.
 
 In addition, we require the Cacti account to have SELECT access to MySQL's time_zone_name table, and that that table be populated with Time Zone information.  Again, the installer will not allow you to proceed until this is completed.
 
