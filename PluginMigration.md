@@ -12,7 +12,7 @@ Each of the following steps should be followed to migrate your plugins.  Some of
 
 * Creation of Information (INFO) file (mandatory)
 * Applying correct classes to Anchor tags to trigger callbacks (mandatory)
-* Remove instances of including top_header.php, top_graph_header.php, top_general_header.php and replacing with function calls. (mandatory)
+* Remove instances of including top_header.php, top_graph_header.php, top_general_header.php and replacing with function calls top_header(), bottom_footer(), top_graph_header(), and top_general_header(). (mandatory)
 * Adding '&header=false' to most header() function calls to drive Ajax rendering. (mandatory)
 * Movement of form elements to be W3C compliant as HTML5 requires it (mandatory)
 * Moving the $nav variable within the page to insure tables are formatted correctly.  This includes the $nav before the table and the $nav afterwards. (mandatory)
