@@ -1,0 +1,33 @@
+# Plugin Migration
+
+In order to migrate your legacy Cacti plugins, there are several steps that need to be taken.  This guide will provide a brief synopsis of changes that are required to make your plugins compatible with Cacti 1.0.
+
+## Migration Steps
+
+Each of the following steps should be followed to migrate your plugins.  Some of these changes are optional, and some are mandatory.  We will start with the list of steps that must be required.  Then, in future sections, we will provide details on performing each step.
+
+## Steps include:
+
+### Mandatory Steps
+
+* Creation of Information (INFO) file (mandatory)
+* Applying correct classes to Anchor tags to trigger callbacks (mandatory)
+* Remove instances of including top_header.php, top_graph_header.php, top_general_header.php and replacing with function calls. (mandatory)
+* Adding '&header=false' to most header() function calls to drive Ajax rendering. (mandatory)
+* Movement of form elements to be W3C compliant as HTML5 requires it (mandatory)
+* Moving the $nav variable within the page to insure tables are formatted correctly.  This includes the $nav before the table and the $nav afterwards. (mandatory)
+* Remove all instances of $_GET, $_REQUEST, and $_POST and replacing the wrappers get_request_var(), get_filter_request_var(), set_request_var(), isset_request_var(), isempty_request_var() (mandatory)
+* Utilize the 'validate_store_request_vars()' function to greatly simplify request validation on your pages. (mandatory)
+* Migration of the Plugin to the PIA 2.x+ install and setup process.  Cacti PIA 1.x plugins are not supported in Cacti 1.0 and beyond. (mandatory)
+* Removal of hooks that inject jQuery, jQueryUI into Cacti's header (mandatory)
+
+### Optional Steps
+
+* Remove inline styles, and use Cacti's classes instead (highly recommended)
+* Migration of filters to Ajax callbacks (highly recommended)
+* Removing references to the $colors array (optional)
+* Using new functions for alternate colored rows, sorted, checkbox and other headers (optional)
+* Using new options for headers to support tool tips, alignment etc (optional)
+* Migration to new pagination functions, which simplify page navigation
+
+As mentioned, there are very good examples of how to perform these steps in the various Cacti plugins.  Also, for a very simple Cacti page, you can look at vdef.php as an example.  You can use this as a template to manage a table using the Cacti framework.  For a simple plugin example, please review the gexport plugin.
