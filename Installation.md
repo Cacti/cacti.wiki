@@ -74,3 +74,11 @@ In subsequent Cacti releases, the detection of devices changes will be automatic
 Cacti 1.0 supports the concept of Data Source Profiles.  The legacy RRA settings have been removed from Cacti.  If upgrading, the Cacti upgrade script will detect all Data Source profiles in use and create 'default' named versions of them after install.  If you plan on supporting multiple polling intervals in Cacti 1.0, you will need to setup a Data Source Profile to match your collection frequencies and storage requirements.  This version of Cacti will help you to properly size your Data Source profiles in order to get the right data retention from your RRDfiles.
 
 At this time, there is no utility to migrate from 5 minute data collection in your existing RRDfiles to any other collection frequency.
+
+## Database Session Support
+
+If you are planning on using a load balancer in front of a Clustered active active Cacti install, or would like to use the same sessions for both your local and remote Cacti servers, it will be important to setup Cacti database session management.  This is quite easy to do.  In the default Cacti config.php.dist, there is a variable called $cacti_db_session.  Simply set it to true, and your Database sessions will be completely portable.
+
+## Cacti Remember Me Support
+
+Cacti 1.0 includes 'Remember Me' support, when enabled, a user will remain logged in using data from the browsers local storage combined with a token stored in the Cacti database.  So long as the user accesses the Cacti server at least once every 90 days, these sessions tokens will remain active, thus simplifying the login process for users.
