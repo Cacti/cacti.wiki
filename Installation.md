@@ -81,4 +81,4 @@ If you are planning on using a load balancer in front of a Clustered active acti
 
 ## Cacti Remember Me Support
 
-Cacti 1.0 includes 'Remember Me' support, when enabled, a user will remain logged in using data from the browsers local storage combined with a token stored in the Cacti database.  So long as the user accesses the Cacti server at least once every 90 days, these sessions tokens will remain active, thus simplifying the login process for users.
+Cacti 1.0 includes 'Remember Me' support, when enabled, a user will remain logged in using data from the browsers local storage combined with a token stored in the Cacti database.  So long as the user accesses the Cacti server at least once every 90 days, these sessions tokens will remain active, thus simplifying the login process for users.  You can enable this support from Cacti's Authentication page under Settings.
