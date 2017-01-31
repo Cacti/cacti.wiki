@@ -107,8 +107,7 @@ If using PHP 5, then make sure to have the following lines.
 
 In case you do not install Cacti to the default web directory, put the following as cacti.conf into /etc/httpd/conf.d. Change **/your/cacti/dir** to your cacti directory name. Change the **Allow from 127.0.0.1** directive to whatever you need (e.g. the subnets in your company).
 Follow the hints given in the comments, especially when using SELinux!
-`
-# Cacti - the complete rrdtool-based graphing solution
+`# Cacti - the complete rrdtool-based graphing solution
 # 
 # Allows only localhost by default
 #
@@ -142,8 +141,7 @@ Alias /cacti /your/cacti/dir
     Order Deny,Allow
     Deny from All
     Allow from None
-</Directory>
-`
+</Directory>`
 
 Make sure that the //httpd// web service is started as given by [[1_installation.1_install_unix.5a_start_system_services|Start System Services for Cacti]].
 
