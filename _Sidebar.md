@@ -8,3 +8,5 @@
     * [Configure MySQL] (Linux-Installation#Configure-MySQL)
 
 [Migration of Legacy Plugins] (/Cacti/cacti/wiki/PluginMigration)
+
+[How to Create a Translation] (/Cacti/cacti/wiki/Hot-to-Creat-a-Translation)
