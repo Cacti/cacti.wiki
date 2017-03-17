@@ -10,11 +10,11 @@ Here are the steps you need to follow.
 4. Once PO Edit is installed, open it, and select File -> New from POT/PO file, and select the cacti.pot file.  When you click 'Open', it will ask you for what language you are translating to.  Cacti uses the dual syntax of Language (Country).  So, for French, you would select 'French (France)'.
 5. Once you have done that, you can start your translation.  You will select each phrase one at a time, and enter in the translation in your languge.
 6. You should save your work often.  
-
+***
 The PO Editor will create both a PO and MO file every time you save the file.  The final name of the file will have to be changed to Cacti's standard naming.  For example, PO Edit saves the file from the example above.  fr_FR.po, but Cacti will need these files name in their long format of 'french_france.po' and 'french_france.mo'.
 
 Once you have completed your translation, you will need to open a pull request in GitHub including your final PO and MO files.  Please insure that the PO file that you create assigns copyright to the Cacti Group.  You will find that information in the header of the PO file.
-
+***
 We can only accept translations for people who are willing to turn over their rights to the work to The Cacti Group.
 
 You can repeat this process for every Cacti Group supported plugin.  Right now, all of our plugins include a 'locales' directory with the 'update-pot.sh' file included.
