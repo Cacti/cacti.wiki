@@ -9,4 +9,4 @@
 
 [Migration of Legacy Plugins](https://github.com/Cacti/cacti/wiki/PluginMigration)
 
-[How to Create a Translation](https://github.com/Cacti/cacti/wiki/Hot-to-Creat-a-Translation)
+[How to Create a Translation](https://github.com/Cacti/cacti/wiki/Hot-to-Create-a-Translation)
