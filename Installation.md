@@ -9,7 +9,7 @@ Cacti requires that the following software is installed on your system.
   * [RRDTool](http://oss.oetiker.ch/rrdtool/) 1.3 or greater
   * [MySQL](http://mysql.com/) 5.1 or greater or
   * [MariaDB](http://mariadb.org/) 5.5 or greater
-  * [PHP](http://php.net/) 7.0 greater highly recommended for advanced features
+  * [PHP](http://php.net/) 5.5 is highly recommended for advanced features.  However, 7.1 is presently not supported!
   * A compatible Web Server e.g. [Apache](http://apache.org/), [NGINX](https://www.nginx.com/) or IIS
 
 The Cacti installer will make several checks to insure that Cacti installs smoothly, this includes checking for all mandatory and highly recommended modules, recommended MySQL and MariaDB settings, access to MySQL timezone databases, etc.  The Cacti installer will not continue until you have properly configured Cacti.  Therefore, the likelihood of installation failures in this release.  We shall include the information below for reference only as the Cacti installer will not proceed until you have fixed any issues.
