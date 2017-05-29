@@ -63,3 +63,52 @@ net start w3svc</code>
       - Set ServerName
   - Manually run **httpd.exe** at a command prompt to check for errors.
   - Once error free, execute **httpd.exe -k install**
+
+# Install PHP #
+  - Download the latest version of PHP 7.0 from http://windows.php.net. 
+  - Extract the ZIP file to C:\PHP\
+  - Add C:\PHP\ to your Windows **PATH** environment variable.
+    * The Windows path variable can be accessed via the Control Panel at: System | Advanced | Environment Variables
+    * In the System Variables groupbox, find **Path** and click **Edit** and add: _C:\PHP_
+  - Add a new system variable called **PHPRC**. Its value should be: _C:\PHP_
+  - Add a new system variable called **MIBDIRS**.  Its value should be: _C:\PHP\Extras\mibs_
+  - Rename C:\PHP\php.ini-production to **C:\PHP\php.ini**
+  - Find and then uncomment/modify the following lines in C:\PHP\php.ini.
+
+```
+doc_root = C:\inetpub\wwwroot\
+expose_php = Off
+extension_dir = C:\PHP\ext
+extension=php_gd2.dll
+extension=php_gmp.dll
+extension=php_ldap.dll
+extension=php_mbstring.dll
+extension=php_mysqli.dll
+extension=php_openssl.dll
+extension=php_pdo_mysql.dll
+extension=php_snmp.dll
+extension=php_sockets.dll
+zend_extension=php_opcache.dll
+
+upload_tmp_dir = C:\PHP\Uploadtemp
+session.save_path = C:\PHP\Session
+error_log = C:\php\php_errors.txt
+date.timezone = "America/Los_Angeles"  _(set your correct zone from http://php.net/date.timezone)_
+opcache.enable=On
+opcache.cli_enable=On`
+```
+
+  - If using IIS, find, uncomment or add the following lines in C:\PHP\php.ini
+```
+fastcgi.impersonate = 1
+cgi.fix_pathinfo = 1
+cgi.force_redirect = 0
+```
+
+  - If you have had previous versions of PHP installed, you had likely moved the PHP system files to in the Windows directory structure. If so, you will have to remove those files. Please review your PHP installation documentation for instructions on removing those files.
+  - Verify PHP is functional by running the following at the command prompt: `php -m`
+<note>If messages with, _Cannot find module_ are appearing, then there is something wrong with the MIBDIRS variable or missing mib file(s) in the PHP\Extras\mib folder.</note>
+     
+## Configure Permissions ##
+  - Change NTFS permissions on C:\PHP\Uploadtemp and C:\PHP\Session to grant **Modify** rights to the **IUSR_** and **IIS_WPG** users for only files in the directory.
+  - Give the user who will be running the scheduled task, **Modify** rights to: c:\php\extras\mibs\.index
