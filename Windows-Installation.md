@@ -17,7 +17,7 @@ After following the above guides:
 
 <note>IIS6 has the IIS_WPG user account. IIS7 it's called IIS_IUSRS</note>
 
-  - Give the COMPUTERNAME\IUSR_ and COMPUTERNAME\IIS_WPG users Read & Execute permissions to the file  C:\Windows\system32\cmd.exe.   Yes, this can be a large security hole, but it's required so RRDTool can be launched for graphing by the anonymous web account.  For slightly improved security, one can specify a separate custom //User account// which would be used for the /wwwroot/Cacti/ site.  Then, instead of using IUSR_ everywhere throughout this document, replace it with the custom User account.  This way, only a security hole in Cacti's code could exploit cmd.exe and not all sites on the IIS server.
+  - Give the COMPUTERNAME\IUSR_ and COMPUTERNAME\IIS_WPG users Read & Execute permissions to the file  C:\Windows\system32\cmd.exe.   Yes, this can be a large security hole, but it's required so RRDTool can be launched for graphing by the anonymous web account.  For slightly improved security, one can specify a separate custom **User account** which would be used for the /wwwroot/Cacti/ site.  Then, instead of using IUSR_ everywhere throughout this document, replace it with the custom User account.  This way, only a security vulnerability in Cacti's code could exploit cmd.exe and not all sites on the IIS server.
     - Right click on **cmd.exe** and select **Properties**.
     - Click on the **Security** tab.
     - Select the **IUSR_** account
@@ -28,9 +28,9 @@ After following the above guides:
     - Right click on the folder C:\Inetpub\wwwroot\cacti and select **Properties**.
     - Click on the **Security** tab.
     - Click on **Add...** under the group or user names section.
-    - Type in **IUSR_**COMPUTERNAME or click Advanced... and Find Now.  Repeat for the IIS_WPG account.
+    - Type in **IUSR_** COMPUTERNAME or click Advanced... and Find Now.  Repeat for the IIS_WPG account.
     - Click **OK** to close the select users or groups window.
-    - Select the **IUSR_**COMPUTERNAME from the list.
+    - Select the **IUSR_** COMPUTERNAME from the list.
     - Select **Read & Execute** from the Permissions box.
     - Repeat for the IIS_WPG account.
     - At the bottom of the Security tab, click on **Advanced....**
@@ -39,12 +39,16 @@ After following the above guides:
     - Click **Yes** to the Security warning dialog box.
     - Click **OK** to close the properties window.
   - Give the IUSR_ and IIS_WPG users modify permissions to the folders C:\Inetpub\wwwroot\cacti\log\ and C:\Inetpub\wwwroot\cacti\rra\.
-  - Completely stop and start the IIS service using the following commands from the command prompt.  Alternatively, use the Service MMC snap-in under Administrative Tools:<code>
+  - Completely stop and start the IIS service using the following commands from the command prompt.  Alternatively, use the Service MMC snap-in under Administrative Tools:
+```
 net stop iisadmin
-net start w3svc</code>
-  - Install WOFF mimetypes<code>
+net start w3svc
+```
+  - Install WOFF mimetypes for TrueType Fonts:
+```
 %SystemRoot%\system32\inetsrv\appcmd.exe set config /section:staticContent /+"[fileExtension='.woff',mimeType='application/font-woff']"
-%SystemRoot%\system32\inetsrv\appcmd.exe set config /section:staticContent /+"[fileExtension='.woff2',mimeType='application/font-woff2']"</code> 
+%SystemRoot%\system32\inetsrv\appcmd.exe set config /section:staticContent /+"[fileExtension='.woff2',mimeType='application/font-woff2']"
+```
 
 
 \\
@@ -187,3 +191,23 @@ mysql> GRANT ALL ON cacti.* TO cactiuser@localhost IDENTIFIED BY 'cactipw';
 mysql> GRANT SELECT ON mysql.time_zone_name TO cactiuser@localhost IDENTIFIED BY 'cactipw';
 mysql> flush privileges;
 ```
+
+
+# Install Net-SNMP #
+
+*If you plan to use any hosts with SNMP v3 support, you must install the Net-SNMP binaries, since the PHP SNMP extension does not handle SNMPv3.  You do **NOT** need to install/use the Net-SNMP SNMP agent. The Microsoft SNMP agent is recommended.  The Net-SNMP binaries are useful when creating custom scripts, as they provide an easy way to query SNMP data from devices.*
+
+  - Download from [net-snmp.sourceforge.net](http://net-snmp.sourceforge.net/download.html)
+  - Run the installer:
+    - Select the Net-SNMP agent service **With Windows Extension DLL Support**
+    - Uncheck **Net-SNMP Trap Service**
+    - Uncheck **Perl SNMP Modules**
+    - Select **Encryption support**
+    - Specify Destination Folder: **C:\Net-SNMP**
+
+## Validate ##
+  - From a command prompt run:
+
+`C:\>snmpwalk`
+
+  If there are no errors, it's properly installed.
