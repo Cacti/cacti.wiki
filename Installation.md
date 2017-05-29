@@ -1,6 +1,6 @@
 # Installation
 
-This section covers some general installation instructions. Detailed OS specific installation instructions are available for [[Linux-Installation]] and [[Windows]]
+This section covers some general installation instructions. Detailed OS specific installation instructions are available for [[Linux-Installation]] and [[Windows-Installation]]
 
 ## Requirements
 
