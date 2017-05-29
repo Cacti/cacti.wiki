@@ -4,14 +4,16 @@ Cacti functions with any web server which utilizes PHP and MySQL. It's up to the
 ## Microsoft IIS ##
 ### Install ###
 
-  * [How to Install IIS 6 on Windows Server 2003](http://technet.microsoft.com/en-us/library/aa998483%28v=exchg.65%29.aspx)
-  * [How to Install IIS 7.0/7.5 on Windows Server 2008 / R2](http://www.iis.net/learn/install/installing-iis-7/installing-iis-7-and-above-on-windows-server-2008-or-windows-server-2008-r2)
   * [How to Install IIS 8.0/8.5 on Windows Server 2012 R2](http://www.iis.net/learn/install/installing-iis-85/installing-iis-85-on-windows-server-2012-r2)
+  * [How to Install IIS 7.0/7.5 on Windows Server 2008 / R2](http://www.iis.net/learn/install/installing-iis-7/installing-iis-7-and-above-on-windows-server-2008-or-windows-server-2008-r2)
+  * [How to Install IIS 6 on Windows Server 2003](http://technet.microsoft.com/en-us/library/aa998483%28v=exchg.65%29.aspx)
+
   
 ### Configure ###
 Follow:
-  * [Using FastCGI to Host PHP Applications on IIS 6](http://www.iis.net/fastcgi/phpon60)
   * [Using FastCGI to Host PHP Applications on IIS 7](http://www.iis.net/fastcgi/configuration)
+  * [Using FastCGI to Host PHP Applications on IIS 6](http://www.iis.net/fastcgi/phpon60)
+
 
 After following the above guides:
 
@@ -211,3 +213,40 @@ mysql> flush privileges;
 `C:\>snmpwalk`
 
   If there are no errors, it's properly installed.
+
+
+# Install Cacti #
+  - Download the latest version from Github or [www.cacti.net](http://www.cacti.net/download_cacti.php)
+  - Extract the ZIP file to the root of your web server directory:
+    - IIS: C:\Inetpub\wwwroot\cacti\
+    - Apache: C:\Apache2\htdocs\cacti\
+
+## Configure Cacti ##
+ - Open a web browser to http://localhost/cacti/
+ - Follow the Installation Wizard
+
+## Configure Scheduled Task for Poller ##
+You are going to need to schedule a task while logged on as an Administrator. This task is required for the Poller to run every 5 minutes. Make sure the Task Scheduler service is started and follow the steps below to begin.
+
+  - Open **Task Scheduler**
+  - Create a new Task
+  - _General Tab_
+    - Name: Cacti Poller
+    - Security Options:  
+      - Specify the user/service account the task will run under.
+      - Select **Run whether user is logged on or not**
+  - _Triggers Tab_
+    - Create a new trigger.
+    - Select **Daily**
+    - Reoccur every: **1 days**
+    - Repeat Task every: **5 minutes** for a duration of **Indefinitely**
+    - Select **Enabled**
+    - Click **OK**
+  - _Actions Tab_
+    - Create a new action.
+    - Program: **C:\PHP\php.exe**
+    - Argument: **C:\cacti_web_root\poller.php**
+    - Start In: **C:\cacti_web_root**
+  - _Conditions & Settings Tabs_
+    - Configure per your IT standards.
+  - Click **OK** to create the Task.
