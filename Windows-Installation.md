@@ -63,8 +63,8 @@ net start w3svc
 ### Install ###
   - Download the latest version from [Apache Lounge](http://www.apachelounge.com/download/).
   - Make sure to read the [Windows specific notes](https://httpd.apache.org/docs/2.4/platform/windows.html) for other Windows tips.
-  - Extract the ZIP file to C:\Apache2\ 
-    - Edit \Apache2\conf\httpd.conf 
+  - Extract the ZIP file to C:\Apache24\ 
+    - Edit \Apache24\conf\httpd.conf 
       - Set ServerRoot
       - Set ServerName
   - Manually run **httpd.exe** at a command prompt to check for errors.
@@ -219,7 +219,7 @@ mysql> flush privileges;
   - Download the latest version from Github or [www.cacti.net](http://www.cacti.net/download_cacti.php)
   - Extract the ZIP file to the root of your web server directory:
     - IIS: C:\Inetpub\wwwroot\cacti\
-    - Apache: C:\Apache2\htdocs\cacti\
+    - Apache: C:\Apache24\htdocs\cacti\
 
 ## Configure Cacti ##
  - Open a web browser to http://localhost/cacti/
