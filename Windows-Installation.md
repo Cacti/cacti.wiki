@@ -250,3 +250,8 @@ You are going to need to schedule a task while logged on as an Administrator. Th
   - _Conditions & Settings Tabs_
     - Configure per your IT standards.
   - Click **OK** to create the Task.
+
+# Install Spine #
+Spine is a high speed poller replacement for cmd.php. It is almost 100% compatible with the legacy cmd.php processor and provides much more flexibility, speed and concurrency than cmd.php
+
+Often, the latest compiled binaries of Spine can be found here: <http://www.cacti.net/downloads/packages/Windows/>.  Alternatively, you can compile Spine with Cygwin yourself.  Refer to the documentation https://github.com/Cacti/spine/blob/develop/README.md 
