@@ -1,0 +1,8 @@
+# Development Standards
+
+Over the years Cacti has had attempt to adhere to standards in code construction, syntax, style, etc. It has been a very organic grow which has resulted in some mixed styles.  Cacti is in the process of moving to [PHP Standards Recommendations](http://www.php-fig.org/psr/) (PSR) standards.
+
+Initially we are moving to [PSR-2](http://www.php-fig.org/psr/psr-2/) code syntax standard with the following exceptions:
+
+* Initial white space must be tabs not spaces followed by the use of spaces to align elements after initial tab.
+* In a block of variable assignments or array elements (moved to multi-line) it is acceptable, but not required, to use spaces to align the `=` or `=>` for the purpose of readability.
