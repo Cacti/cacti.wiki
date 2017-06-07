@@ -16,3 +16,5 @@
 [Migration of Legacy Plugins](https://github.com/Cacti/cacti/wiki/PluginMigration)
 
 [How to Create a Translation](https://github.com/Cacti/cacti/wiki/How-to-Create-a-Translation)
+
+[Development Standards](https://github.com/Cacti/cacti/wiki/DevelopmentStandards)
