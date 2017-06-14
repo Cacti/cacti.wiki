@@ -13,7 +13,7 @@ Here are the steps you need to follow.
 ***
 The PO Editor will create both a PO and MO file every time you save the file.  The final name of the file will have to be changed to Cacti's standard naming.  For example, PO Edit saves the file from the example above.  fr_FR.po, but Cacti will need these files name in their long format of 'french_france.po' and 'french_france.mo'.
 
-Once you have completed your translation, you will need to open a pull request in GitHub including your final PO and MO files.  Please insure that in the PO file that you assign copyright to the Cacti Group.  You will find that information in the header of the PO file.
+Once you have completed your translation, you will need to open a pull request in GitHub including your final PO and MO files.  Please ensure that in the PO file that you assign copyright to the Cacti Group.  You will find that information in the header of the PO file.
 ***
 We can only accept translations for people who are willing to turn over their rights to the work to The Cacti Group, though you will be recognized as it's original author.
 
