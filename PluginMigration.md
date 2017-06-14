@@ -15,7 +15,7 @@ Each of the following steps should be followed to migrate your plugins.  Some of
 * Remove instances of including top_header.php, top_graph_header.php, top_general_header.php and replacing with function calls top_header(), bottom_footer(), top_graph_header(), and top_general_header(). (mandatory)
 * Adding '&header=false' to most header() function calls to drive Ajax rendering. (mandatory)
 * Movement of form elements to be W3C compliant as HTML5 requires it (mandatory)
-* Moving the $nav variable within the page to insure tables are formatted correctly.  This includes the $nav before the table and the $nav afterwards. (mandatory)
+* Moving the $nav variable within the page to ensure tables are formatted correctly.  This includes the $nav before the table and the $nav afterwards. (mandatory)
 * Remove all instances of $_GET, $_REQUEST, and $_POST and replacing the wrappers get_request_var(), get_filter_request_var(), set_request_var(), isset_request_var(), isempty_request_var() (mandatory)
 * Utilize the 'validate_store_request_vars()' function to greatly simplify request validation on your pages. (mandatory)
 * Migration of the Plugin to the PIA 2.x+ install and setup process.  Cacti PIA 1.x plugins are not supported in Cacti 1.0 and beyond. (mandatory)
