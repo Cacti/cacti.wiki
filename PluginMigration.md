@@ -30,4 +30,18 @@ Each of the following steps should be followed to migrate your plugins.  Some of
 * Using new options for headers to support tool tips, alignment etc (optional)
 * Migration to new pagination functions, which simplify page navigation
 
+### INFO File structure
+
+The INFO file follows the INI file specification.  An example INFO file includes the following sections:
+
+* name - The name of the plugin directory
+* version - The version number of the plugin
+* longname - A description for the plugin
+* author - The plugins author
+* email - An eMail contact in order to reach the author
+* homepage - A link to the plugin authors homepage
+* compat - The minimum supported Cacti version
+* capabilities - comma delimited string of capabilities defining how the plugin works with remote data collectors
+* nosync - a comma delimited string of directories or file extensions to skip during the remote data collector synchronization.
+
 As mentioned, there are very good examples of how to perform these steps in the various Cacti plugins.  Also, for a very simple Cacti page, you can look at vdef.php as an example.  You can use this as a template to manage a table using the Cacti framework.  For a simple plugin example, please review the gexport plugin.
