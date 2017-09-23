@@ -13,5 +13,5 @@ Initially we are moving to [PSR-2](http://www.php-fig.org/psr/psr-2/) code synta
 * Function declarations should include ending braces on the same line as the function.  For example: 
   * `function name($params ...) {`
 * White-space inside of evaluations is discouraged.  For example: 
-  * `if (expression) {` and not `if ( expression )`.
+  * `if (expression) {` and not `if ( expression ) {`.
 * Using single quotes to enclose strings, and arrays.  This save quite a bit of page processing time.  Use of double quotes is acceptable in certain circumstances.
