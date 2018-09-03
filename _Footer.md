@@ -1,1 +1,1 @@
-Copyright The Cacti Group, Inc. 2017
+Copyright (c) 2018 - The Cacti Group, Inc.
