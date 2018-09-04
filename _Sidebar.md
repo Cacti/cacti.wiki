@@ -13,8 +13,6 @@
     * [Configure Net-SNMP](https://github.com/Cacti/cacti/wiki/Windows-Installation#install-net-snmp)
     * [Configure Cacti](https://github.com/Cacti/cacti/wiki/Windows-Installation#install-cacti)
 
-[Migration of Legacy Plugins](https://github.com/Cacti/cacti/wiki/PluginMigration)
-
 [How to Create a Translation](https://github.com/Cacti/cacti/wiki/How-to-Create-a-Translation)
 
 [Development Standards](https://github.com/Cacti/cacti/wiki/DevelopmentStandards)
