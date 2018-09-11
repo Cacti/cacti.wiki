@@ -4,7 +4,7 @@ If you wish to help with the development of translations of Cacti from English t
 
 Here are the steps you need to follow.
 ***
-1. In Cacti's base directory, there is a directory called 'locales'.
+1. In Cacti's base directory, there is a directory called `locales`.
  
 ```console
 # ls locales/
@@ -22,7 +22,12 @@ cacti.pot                    french_france.po      russian_russia.po
 chinese_china_simplified.po  german_germany.po     spanish_spain.po
 ```
 
-2. If when you run the 'update-pot.sh' script you receive warnings about "\r" being included in some files, simply run dos2unix on those files, and rerun the script.
+2. If when you run the `update-pot.sh` script you receive warnings about "\r" being included in some files, simply run dos2unix on those files, and rerun the script.
+
+```console
+dos2unix somefile.xyz
+dos2unix: converting file somefile.xyz to Unix format ...
+```
 
 3. Download a PO Editor.  If using Windows, a good solution would be Poedit.  You can download it from [Poedit Pro](https://poedit.net/pro).  If you donate approximately $20 USD to the author, he enables other features to allow auto-translation of several phrases using multiple online translation databases to save you time.
 
@@ -57,7 +62,8 @@ Once you have completed your translation, you will need to open a pull request i
 ***
 We can only accept translations from people who are willing to turn over their rights to The Cacti Group, though you will be recognized as its original author.
 
-You can repeat this process for every Cacti Group supported plugin.  Right now, all of our plugins include a 'locales' directory with the 'update-pot.sh' file included.
+You can repeat this process for every Cacti Group supported plugin.  
+Right now, all of our plugins include a `locales` directory with the `update-pot.sh` file included.
 
 It's really just that easy, and we certainly appreciate your support.
 
