@@ -1,4 +1,4 @@
-[Main](https://github.com/Cacti/cacti/wiki)
+[Documentation Repository](https://github.com/Cacti/documentation)
 
 [Installation](https://github.com/Cacti/cacti/wiki/Installation)
 
