@@ -194,7 +194,8 @@ Depending on your operating system, you'll find packages or tarballs to install 
 
 If you can't find binaries for your architecture, you can build the Net-SNMP agent from [[http://prdownloads.sourceforge.net/net-snmp/net-snmp-5.3.1.tar.gz?download|sources]].
 
-Here's how to get the configure options of an already running Net-SNMP agent:```
+Here's how to get the configure options of an already running Net-SNMP agent:
+```
 $ snmpwalk -v 1 -c public localhost .1.3.6.1.4.1.2021.100.6.0 
 UCD-SNMP-MIB::versionConfigureOptions.0 = STRING: "'-disable-shared' '--with-mib-modules=host/hr_system'" 
 ```
@@ -271,64 +272,96 @@ Some useful mib modules are:
 
 Mib modules can be added like this:```$ ./configure --with-mib-modules="module1 module2" ```
 
-To compile Net-SNMP and build a compressed archive, follow these steps:```$ ./configure --with-your-options
+To compile Net-SNMP and build a compressed archive, follow these steps:
+```
+$ ./configure --with-your-options
 $ make
 # mkdir /usr/local/dist
 # make install prefix=/usr/local/dist/usr/local exec_prefix=/usr/local/dist/usr/local
 # cd /usr/local/dist
 # tar cvf /tmp/net-snmp-5.3.1-dist.tar usr
 # gzip /tmp/net-snmp-5.3.1-dist.tar
-# rm -rf /usr/local/dist ```
+# rm -rf /usr/local/dist
+```
 
 You can then copy the /tmp/net-snmp-5.3.1-dist.tar.gz file to other servers, and uncompress it from the root directory (everything will get extracted to /usr/local).
 
 # Test your configuration 
 
-Once Net-SNMP is configured and started, here's how to test it:```$ snmpwalk -v 1 -c public localhost .1.3.6.1.2.1.1.1.0
-SNMPv2-MIB::sysDescr.0 = STRING: Linux cronos 2.4.28 #2 SMP ven jan 14 14:12:01 CET 2005 i686```
+Once Net-SNMP is configured and started, here's how to test it:
+```
+$ snmpwalk -v 1 -c public localhost .1.3.6.1.2.1.1.1.0
+SNMPv2-MIB::sysDescr.0 = STRING: Linux cronos 2.4.28 #2 SMP ven jan 14 14:12:01 CET 2005 i686
+```
 This basic query shows that your Net-SNMP agent is reachable.
 
-You can even query which Net-SNMP version is running on a host:```$ snmpwalk -v 1 -c public localhost .1.3.6.1.4.1.2021.100.2.0
-UCD-SNMP-MIB::versionTag.0 = STRING: 5.2.1.2```
+You can even query which Net-SNMP version is running on a host:
+```
+$ snmpwalk -v 1 -c public localhost .1.3.6.1.4.1.2021.100.2.0
+UCD-SNMP-MIB::versionTag.0 = STRING: 5.2.1.2
+```
 
-An answer like that one```$ snmpwalk -v 1 -c foo localhost .1.3.6.1.2.1.1.1.0
-Timeout: No Response from localhost```indicates that either the agent is not started, or that the community string is incorrect, or that this device is unreachable.
+An answer like that one 
+```
+$ snmpwalk -v 1 -c foo localhost .1.3.6.1.2.1.1.1.0
+Timeout: No Response from localhost
+```
+indicates that either the agent is not started, or that the community string is incorrect, or that this device is unreachable.
 Check your community string, add firewall rules if necessary, etc.
 
-If using SNMP version 3, specifying an unknown user will result in this error message :```$ snmpget -v 3 -l AuthNoPriv -u john -A mypassphrase 10.50.80.45 sysName.0
-snmpget: Unknown user name```An incorrect passphrase will result in this error message :
-```$ snmpget -v 3 -l AuthNoPriv -u frederic -A badpassphrase 10.50.80.45 sysName.0
-snmpget: Authentication failure (incorrect password, community or key)```
+If using SNMP version 3, specifying an unknown user will result in this error message:
+```
+$ snmpget -v 3 -l AuthNoPriv -u john -A mypassphrase 10.50.80.45 sysName.0
+snmpget: Unknown user name
+```
+An incorrect passphrase will result in this error message :
+```
+$ snmpget -v 3 -l AuthNoPriv -u frederic -A badpassphrase 10.50.80.45 sysName.0
+snmpget: Authentication failure (incorrect password, community or key)
+```
 
-This query will show you what filesystems are mounted:```$ snmpwalk -v 1 -c public localhost .1.3.6.1.4.1.2021.9.1.2
+This query will show you what filesystems are mounted:
+```
+$ snmpwalk -v 1 -c public localhost .1.3.6.1.4.1.2021.9.1.2
 UCD-SNMP-MIB::dskPath.1 = STRING: /
 UCD-SNMP-MIB::dskPath.2 = STRING: /BB
-UCD-SNMP-MIB::dskPath.3 = STRING: /dev/shm```
+UCD-SNMP-MIB::dskPath.3 = STRING: /dev/shm
+```
 If the answer is empty, usually it means the //includeAllDisks// is not supported by your Net-SNMP agent (you'll have to list each filesystem you want to graph as explained in previous chapter).
 
-Finally, this query will you display your network interfaces:```$ snmpwalk -v 1 -c public localhost .1.3.6.1.2.1.2.2.1.2
+Finally, this query will you display your network interfaces:
+```
+$ snmpwalk -v 1 -c public localhost .1.3.6.1.2.1.2.2.1.2
 IF-MIB::ifDescr.1 = STRING: lo
 IF-MIB::ifDescr.2 = STRING: eth0
-IF-MIB::ifDescr.3 = STRING: eth1```
+IF-MIB::ifDescr.3 = STRING: eth1
+```
 # Extending the SNMP Agent 
 
 A great functionnality of Net-SNMP is that you can "extend" it.
 
-Let's run the /tmp/foo.sh script:```$ /tmp/foo.sh -arg1
-123```Now put this in **snmpd.conf**:```exec foo /bin/sh /tmp/foo.sh -arg1```
+Let's run the /tmp/foo.sh script:
+```
+$ /tmp/foo.sh -arg1
+123
+```
+Now put this in **snmpd.conf**:```exec foo /bin/sh /tmp/foo.sh -arg1```
 The result of your script will be accessible under the //ucdavis.extTable.extEntry// tree:
  * output of the script : //ucdavis.extTable.extEntry.extOutput//
  * exit status: //ucdavis.extTable.extEntry.extResult//
  * command: //ucdavis.extTable.extEntry.extCommand//
 
-You can check the result with this SNMP query:```$ snmpwalk -v 1 -c public localhost .1.3.6.1.4.1.2021.8.1
+You can check the result with this SNMP query:
+```
+$ snmpwalk -v 1 -c public localhost .1.3.6.1.4.1.2021.8.1
 UCD-SNMP-MIB::extIndex.1 = INTEGER: 1
 UCD-SNMP-MIB::extNames.1 = STRING: foo
 UCD-SNMP-MIB::extCommand.1 = STRING: /bin/sh /tmp/foo.sh -arg1
 UCD-SNMP-MIB::extResult.1 = INTEGER: 0
 UCD-SNMP-MIB::extOutput.1 = STRING: 123
 UCD-SNMP-MIB::extErrFix.1 = INTEGER: 0
-UCD-SNMP-MIB::extErrFixCmd.1 = STRING:```
+UCD-SNMP-MIB::extErrFixCmd.1 = STRING:
+```
 //extOutput// translates to .1.3.6.1.4.1.2021.8.1.101
 As "foo" is our first //exec// directive, add **.1** at the end of the OID.
 
@@ -338,12 +371,18 @@ In Cacti, use the "SNMP - Generic OID Template" like this:
 
 Voila! Result of the /tmp/foo.sh script is now graphed in Cacti.
 
-Now let's run this second script, which returns more than one result:```$ /tmp/bar.sh
+Now let's run this second script, which returns more than one result:
+```
+$ /tmp/bar.sh
 456
-789```It returns two values, one per line (this is important).
+789
+```
+It returns two values, one per line (this is important).
 
 Another way to call scripts from **snmpd.conf** is by specifying an OID, like this:```exec .1.3.6.1.4.1.2021.555 /bin/sh /tmp/bar.sh```
-Run this query:```$ snmpwalk -v 1 -c public localhost .1.3.6.1.4.1.2021.555
+Run this query:
+```
+$ snmpwalk -v 1 -c public localhost .1.3.6.1.4.1.2021.555
 UCD-SNMP-MIB::ucdavis.555.1.1 = INTEGER: 1
 UCD-SNMP-MIB::ucdavis.555.2.1 = STRING: "/bin/sh"
 UCD-SNMP-MIB::ucdavis.555.3.1 = STRING: "/tmp/bar.sh"
@@ -351,7 +390,8 @@ UCD-SNMP-MIB::ucdavis.555.100.1 = INTEGER: 0
 UCD-SNMP-MIB::ucdavis.555.101.1 = STRING: "456"
 UCD-SNMP-MIB::ucdavis.555.101.2 = STRING: "789"
 UCD-SNMP-MIB::ucdavis.555.102.1 = INTEGER: 0
-UCD-SNMP-MIB::ucdavis.555.103.1 = ""```
+UCD-SNMP-MIB::ucdavis.555.103.1 = ""
+```
 First line returned by the script will be available at .1.3.6.1.4.1.2021.555**.101.1**, second one at .1.3.6.1.4.1.2021.555**.101.2**, and so on.
 
 You can then use the "SNMP - Generic OID Template" in Cacti (one Data Source per OID).
@@ -360,7 +400,9 @@ Let's say you want to count the number of entries in a log file. Add this to **s
  * the global count of matches will be available under the .1.3.6.1.4.1.2021.16.2.1.5.1 OID
  * the "Regex match counter" (which is reset with each file rotation) will be available under the .1.3.6.1.4.1.2021.16.2.1.7.1 OID
 
-To list all the available variables, use this query:```$ snmpwalk -v 1 -c public localhost logMatch
+To list all the available variables, use this query:
+```
+$ snmpwalk -v 1 -c public localhost logMatch
 UCD-SNMP-MIB::logMatchMaxEntries.0 = INTEGER: 50
 UCD-SNMP-MIB::logMatchIndex.1 = INTEGER: 1
 UCD-SNMP-MIB::logMatchName.1 = STRING: cactistats
@@ -374,17 +416,24 @@ UCD-SNMP-MIB::logMatchCounter.1 = Counter32: 1
 UCD-SNMP-MIB::logMatchCount.1 = INTEGER: 0
 UCD-SNMP-MIB::logMatchCycle.1 = INTEGER: 120
 UCD-SNMP-MIB::logMatchErrorFlag.1 = INTEGER: 0
-UCD-SNMP-MIB::logMatchRegExCompilation.1 = STRING: Success```
+UCD-SNMP-MIB::logMatchRegExCompilation.1 = STRING: Success
+```
 
 
 We'll then use another interesting directive, the "proxy" one.
 Let's take for example the Squid proxy : when enabled, its SNMP agent listen to UDP 3401 port.
 If you want to have system graphs and Squid graphs without declaring 2 devices in Cacti, add this in **snmpd.conf**:```proxy -v 1 -c public localhost:3401 .1.3.6.1.4.1.3495.1```The Squid SNMP tree will be available under the .1.3.6.1.4.1.3495.1 branch.
 
-Let's query this host:```$ snmpwalk -v 1 -c public 10.151.33.3 sysdescr
-SNMPv2-MIB::sysDescr.0 = STRING: Linux srv1.foo.com 2.6.8.1-12mdk #1 Fri Oct 1 12:53:41 CEST 2004 i686```
-And here's the Squid part (this specific OID returns the Squid version):```$ snmpwalk -v 1 -c public 10.151.33.3 .1.3.6.1.4.1.3495.1.2.3.0
-SNMPv2-SMI::enterprises.3495.1.2.3.0 = STRING: "2.5.STABLE6"```
+Let's query this host:
+```
+$ snmpwalk -v 1 -c public 10.151.33.3 sysdescr
+SNMPv2-MIB::sysDescr.0 = STRING: Linux srv1.foo.com 2.6.8.1-12mdk #1 Fri Oct 1 12:53:41 CEST 2004 i686
+```
+And here's the Squid part (this specific OID returns the Squid version):
+```
+$ snmpwalk -v 1 -c public 10.151.33.3 .1.3.6.1.4.1.3495.1.2.3.0
+SNMPv2-SMI::enterprises.3495.1.2.3.0 = STRING: "2.5.STABLE6"
+```
 
 Here, you'll find how to [[http://www.squid-cache.org/Doc/FAQ/FAQ-18.html|enable the Squid SNMP agent]].
 
@@ -396,7 +445,9 @@ Here, you'll find how to [[http://www.squid-cache.org/Doc/FAQ/FAQ-18.html|enable
   - Optional: Create a MySQL username and password for Cacti.```shell> mysql --user=root mysql
 mysql> GRANT ALL ON cacti.* TO cactiuser@localhost IDENTIFIED BY 'somepassword';
 mysql> flush privileges;```
-  - Edit "include/config.php" and specify the database type, name, host, user and password for your Cacti configuration.```$database_type = "mysql";
+  - Edit "include/config.php" and specify the database type, name, host, user and password for your Cacti configuration.
+```php
+$database_type = "mysql";
 $database_default = "cacti";
 $database_hostname = "localhost";
 $database_username = "cactiuser";
@@ -415,7 +466,8 @@ $url_path = "/cacti/";
 
 /* Default session name - Session name must contain alpha characters */
 #$cacti_session_name = "Cacti";
-```The $plugins array is required for using the [[http://cactiusers.org|Plugin Architecture (PIA)]] only. For legacy plugins, those that must be installed in global.php, we have moved the plugins array out of global.php and into config.php. This was done to insure that global.php remains pristine. It is a file that is not intended to be modified, so with the PIA installed, you should not have to.\\ The variable "URL_PATH" has also been moved from global.php to config.php for the same reason as the plugins array. For those of you upgrading from very old Plugin Architectures you should know that in the past, we attempted to "detect" this path. However, the process was not reliable. Therefore, you have to specify that path in config.php.
+```
+The $plugins array is required for using the [[http://cactiusers.org|Plugin Architecture (PIA)]] only. For legacy plugins, those that must be installed in global.php, we have moved the plugins array out of global.php and into config.php. This was done to insure that global.php remains pristine. It is a file that is not intended to be modified, so with the PIA installed, you should not have to.\\ The variable "URL_PATH" has also been moved from global.php to config.php for the same reason as the plugins array. For those of you upgrading from very old Plugin Architectures you should know that in the past, we attempted to "detect" this path. However, the process was not reliable. Therefore, you have to specify that path in config.php.
   - Set the appropriate permissions on cacti's directories for graph/log generation. You should execute these commands from inside cacti's directory to change the permissions.```
 shell> chown -R cactiuser rra/ log/```(Enter a valid username for **cactiuser**, this user will also be used in the next step for data gathering.)
   - Add a line to your "/etc/crontab" file similar to((If you are installing from a distro specific package, ensure that a crontab entry has note already been created by the package installatin routine)):```*/5 * * * * cactiuser php /var/www/html/cacti/poller.php > /dev/null 2>&1```Replace **cactiuser** with the valid user specified in the previous step.Replace "/var/www/html/cacti/" with your full Cacti path.
@@ -507,7 +559,8 @@ Set it to //0// when using cacti087g. Else, set it to //1//.
 
 Please visit the Cacti website at http://www.cacti.net/download_patches.php If any patch has been released, you will find installation instructions there.
 
-As an example, please find patch installation instructions for cacti 0.8.6j here. Do not apply those patches to recent releases!```
+As an example, please find patch installation instructions for cacti 0.8.6j here. Do not apply those patches to recent releases!
+```sh
 wget http://www.cacti.net/downloads/patches/0.8.6j/ping_php_version4_snmpgetnext.patch
 wget http://www.cacti.net/downloads/patches/0.8.6j/tree_console_missing_hosts.patch
 wget http://www.cacti.net/downloads/patches/0.8.6j/thumbnail_graphs_not_working.patch
@@ -517,4 +570,5 @@ patch -p1 -N < ping_php_version4_snmpgetnext.patch
 patch -p1 -N < tree_console_missing_hosts.patch
 patch -p1 -N < thumbnail_graphs_not_working.patch
 patch -p1 -N < graph_debug_lockup_fix.patch
-patch -p1 -N < snmpwalk_fix.patch```
+patch -p1 -N < snmpwalk_fix.patch
+```
